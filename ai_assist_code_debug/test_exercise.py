@@ -1,7 +1,9 @@
-"""Starter tests. One assertion is deliberately wrong; one is too weak.
-
+"""
+Starter tests. One assertion is deliberately wrong; one is too weak.
 We test exercise_fixed so failures isolate faulty test expectations rather
 than the original exercise.py syntax error.
+
+Author: Dmytro Manannykov
 """
 import unittest
 from exercise_fixed import orders_json_to_csv

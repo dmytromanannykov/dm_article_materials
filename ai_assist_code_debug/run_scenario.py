@@ -3,6 +3,8 @@
 Usage:
     python3 run_scenario.py                # verify corrected code
     python3 run_scenario.py exercise       # see the original syntax error
+
+Author: Dmytro Manannykov
 """
 import importlib
 import json

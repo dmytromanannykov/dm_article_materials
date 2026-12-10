@@ -1,8 +1,11 @@
-"""Intentionally broken practice implementation; see README.md for the contract.
-
+"""
+Intentionally broken practice implementation; see README.md for the contract.
 This example adapts an earlier debugging drill. The missing colon below was
 added for this article to demonstrate a genuine syntax failure.
+
+Author: Dmytro Manannykov
 """
+
 import csv
 import io
 import json

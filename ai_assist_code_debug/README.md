@@ -1,5 +1,9 @@
 # Runnable article example
 
+**Author:** Dmytro Manannykov
+
+**Development:** Examples developed with AI assistance; reviewed and validated by the author.
+
 This folder accompanies **AI-Assisted Code Debugging: From Interview Preparation to a Repeatable Engineering Process**.
 
 ## Contract

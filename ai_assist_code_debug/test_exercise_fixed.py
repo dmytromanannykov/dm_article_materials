@@ -1,4 +1,9 @@
-"""Approved corrections to existing tests only. No new tests added."""
+"""
+Approved corrections to existing tests only. No new tests added.
+
+Author: Dmytro Manannykov
+"""
+
 import unittest
 from exercise_fixed import orders_json_to_csv
 
