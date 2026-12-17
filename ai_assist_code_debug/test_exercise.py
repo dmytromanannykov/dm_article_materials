@@ -1,13 +1,28 @@
 """
 Starter tests. One assertion is deliberately wrong; one is too weak.
-We test exercise_fixed so failures isolate faulty test expectations rather
-than the original exercise.py syntax error.
+
+By default, load exercise.py to demonstrate its intentional syntax error.
+Pass 'fixed' to test exercise_fixed.py: two tests pass, and the deliberately
+incorrect test_empty_items assertion fails.
+
+Usage:
+    python3 test_exercise.py        # original: expected SyntaxError
+    python3 test_exercise.py fixed  # corrected: 2 pass, 1 failure
 
 Author: Dmytro Manannykov
 """
+import importlib
+import sys
 import unittest
-from exercise_fixed import orders_json_to_csv
 
+selection = "exercise"
+if len(sys.argv) > 1 and sys.argv[1] in {
+    "exercise", "fixed", "exercise_fixed"
+}:
+    selection = sys.argv.pop(1)
+
+module_name = "exercise_fixed" if selection == "fixed" else selection
+orders_json_to_csv = importlib.import_module(module_name).orders_json_to_csv
 
 class TestOrdersCsv(unittest.TestCase):
     def test_simple(self):

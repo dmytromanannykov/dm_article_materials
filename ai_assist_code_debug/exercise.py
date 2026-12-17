@@ -5,7 +5,6 @@ added for this article to demonstrate a genuine syntax failure.
 
 Author: Dmytro Manannykov
 """
-
 import csv
 import io
 import json
