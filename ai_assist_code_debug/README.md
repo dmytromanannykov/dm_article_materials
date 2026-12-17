@@ -18,13 +18,24 @@ This folder accompanies the **"AI-Assisted Code Debugging: From Interview Prepar
 Run from this directory:
 
 ```bash
-python3 -m py_compile exercise.py         # expected SyntaxError: missing colon
-python3 run_scenario.py exercise           # expected failure loading broken original
-python3 run_scenario.py                    # expected: 4/4 scenarios passed
-python3 -m unittest -v test_exercise       # expected: 2 pass, 1 failure (wrong test)
-python3 -m unittest -v test_exercise_fixed # expected: 3 pass
+python3 -m py_compile exercise.py       # expected SyntaxError: missing colon
+
+python3 run_scenario.py                 # expected: original syntax error
+python3 run_scenario.py fixed           # expected: 4/4 scenarios passed
+
+python3 test_exercise.py                # expected: original syntax error
+python3 test_exercise.py fixed          # expected: 2 pass, 1 failure
+
+python3 test_exercise_fixed.py          # expected: original syntax error
+python3 test_exercise_fixed.py fixed    # expected: 3 pass
 ```
 
-`test_exercise.py` explicitly imports `exercise_fixed.py` to isolate the intentionally incorrect test expectation from the unrelated syntax error in the starter implementation. No extra test cases were introduced in `test_exercise_fixed.py`; only the specified bad assertion was corrected. The `test_large_prices` assertion remains weak by design because that change was not requested. Precision is checked separately by `run_scenario.py`.
+The runner and both test scripts load `exercise.py` by default. Passing `fixed` selects `exercise_fixed.py`. Both test scripts also accept `-v` after `fixed` for verbose output.
+
+Running `test_exercise.py fixed` tests the corrected implementation using the original test assertions. Two tests pass; `test_empty_items` fails because it incorrectly expects two lines instead of the single header line.
+
+Running `test_exercise_fixed.py fixed` uses the same corrected implementation with the approved assertion correction. All three tests pass. No additional test cases were added.
+
+The `test_large_prices` assertion remains weak by design because strengthening it was outside the approved scope. Monetary precision is checked separately by `run_scenario.py fixed`.
 
 The article's conversation is an illustrative composite of real practice patterns, not a verbatim transcript. The syntax defect was added for the demonstration.

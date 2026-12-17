@@ -1,8 +1,10 @@
-"""Run sample cases, displaying actual and expected results.
+"""
+Run sample cases, displaying actual and expected results.
 
 Usage:
-    python3 run_scenario.py                # verify corrected code
-    python3 run_scenario.py exercise       # see the original syntax error
+
+    python3 run_scenario.py        # expected: original syntax error
+    python3 run_scenario.py fixed  # expected: 4/4 scenarios passed
 
 Author: Dmytro Manannykov
 """
@@ -12,7 +14,10 @@ import sys
 
 
 def main() -> int:
-    module_name = sys.argv[1] if len(sys.argv) > 1 else "exercise_fixed"
+
+    selection = sys.argv[1] if len(sys.argv) > 1 else "exercise"
+    module_name = "exercise_fixed" if selection == "fixed" else selection
+
     try:
         converter = importlib.import_module(module_name).orders_json_to_csv
     except (SyntaxError, ImportError, AttributeError) as exc:

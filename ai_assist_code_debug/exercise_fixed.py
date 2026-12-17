@@ -3,11 +3,9 @@ Corrected implementation of the nested-orders JSON-to-CSV contract.
 
 Author: Dmytro Manannykov
 """
-
 import csv
 import io
 import json
-
 
 def orders_json_to_csv(json_text: str) -> str:
     orders = json.loads(json_text)

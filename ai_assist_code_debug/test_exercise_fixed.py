@@ -1,12 +1,30 @@
 """
 Approved corrections to existing tests only. No new tests added.
 
+By default, load exercise.py to demonstrate its intentional syntax error.
+Pass 'fixed' to test exercise_fixed.py: all three tests pass.
+
+Only the incorrect test_empty_items assertion was corrected.
+The weak test_large_prices assertion remains unchanged.
+
+Usage:
+python3 test_exercise_fixed.py       # Original implementation: expected SyntaxError
+python3 test_exercise_fixed.py fixed # Corrected implementation: all 3 tests pass
+
 Author: Dmytro Manannykov
 """
-
+import importlib
+import sys
 import unittest
-from exercise_fixed import orders_json_to_csv
 
+selection = "exercise"
+if len(sys.argv) > 1 and sys.argv[1] in {
+    "exercise", "fixed", "exercise_fixed"
+}:
+    selection = sys.argv.pop(1)
+
+module_name = "exercise_fixed" if selection == "fixed" else selection
+orders_json_to_csv = importlib.import_module(module_name).orders_json_to_csv
 
 class TestOrdersCsv(unittest.TestCase):
     def test_simple(self):
